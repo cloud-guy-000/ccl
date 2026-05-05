@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photo Gallery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+
+        h2 {
+            font-weight: 600;
+        }
+
+        .gallery-card {
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .gallery-card img {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .controls {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container my-5">
+
+    <h2 class="text-center mb-4">Photo Gallery</h2>
+
+    <!-- Controls -->
+    <div class="d-flex justify-content-between align-items-center mb-4 controls">
+        <div class="w-25">
+            <select class="form-select" id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="nature">Nature</option>
+                <option value="technology">Technology</option>
+                <option value="lifestyle">Lifestyle</option>
+            </select>
+        </div>
+
+        <button id="refreshPics" class="btn btn-primary">Refresh Photos</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="row g-4" id="galleryGrid">
+
+        <!-- Nature -->
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="nature">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">Mountain View</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="nature">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">Forest Path</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology -->
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="technology">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">Smart Devices</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="technology">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">Work Setup</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lifestyle -->
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="lifestyle">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">Travel Moments</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 gallery-item" data-category="lifestyle">
+            <div class="card gallery-card">
+                <img class="card-img-top">
+                <div class="card-body text-center">
+                    <div class="gallery-title">City Life</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Filter Script -->
+<script>
+document.getElementById("categoryFilter").addEventListener("change", function () {
+    let selected = this.value;
+    let items = document.querySelectorAll(".gallery-item");
+
+    items.forEach(item => {
+        if (selected === "all" || item.dataset.category === selected) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+});
+</script>
+
+<!-- Random Image Script -->
+<script>
+function setRandomPics() {
+    const imgs = document.querySelectorAll('.card-img-top');
+    imgs.forEach((img) => {
+        const w = 600;
+        const h = 400;
+        const seed = Math.floor(Math.random() * 1e9);
+        img.src = `https://picsum.photos/seed/${seed}/${w}/${h}`;
+    });
+}
+
+document.getElementById('refreshPics').addEventListener('click', setRandomPics);
+window.addEventListener('load', setRandomPics);
+</script>
+
+</body>
+</html>
